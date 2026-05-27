@@ -2,7 +2,7 @@
 
 A lightweight GNOME Shell extension that displays your Claude API usage directly in the top panel. Shows your 5-hour rate-limit window and 7-day weekly usage in real time — no API key required.
 
-![Claude Usage Widget in the GNOME top panel](assets/screenshot.webp)
+![Claude Usage Widget in the GNOME top panel](https://public.avalojuan.com/claude-usage-widget/screenshot-01.webp)
 
 ## How It Works
 
