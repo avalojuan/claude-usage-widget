@@ -1,0 +1,8 @@
+{
+  "name": "Claude Usage Widget",
+  "description": "Shows Claude API weekly usage and 5-hour rate limit status in the top panel",
+  "uuid": "claude-usage@widget",
+  "shell-version": ["46"],
+  "version": 1,
+  "url": ""
+}

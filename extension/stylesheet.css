@@ -1,0 +1,9 @@
+.claude-usage-icon {
+    padding: 0 2px 0 4px;
+}
+
+.claude-usage-label {
+    padding: 0 4px 0 2px;
+    font-size: 0.85em;
+    font-weight: bold;
+}
