@@ -86,9 +86,15 @@ export default class ClaudeUsageExtension extends Extension {
         refreshNow.connect('activate', () => this._fetch());
 
         this._toggleItem = new PopupMenu.PopupSwitchMenuItem('Enabled', true);
-        this._toggleItem.connect('toggled', (item) => {
-            this._enabled = item.state;
-            if (this._enabled) this._fetch();
+        this._toggleItem.connect('toggled', (_item, state) => {
+            this._enabled = state;
+            if (this._enabled) {
+                this._fetch();
+            } else {
+                this._icon.set_opacity(80);
+                this._label.set_text('—');
+                this._label.set_style(`color: ${COLOR_GREY};`);
+            }
         });
 
         this._indicator.menu.addMenuItem(refreshNow);
@@ -121,17 +127,19 @@ export default class ClaudeUsageExtension extends Extension {
     }
 
     _fetch() {
+        if (!this._enabled) return;
         try {
             const proc = new Gio.Subprocess({
                 argv: ['/bin/bash', FETCH_SCRIPT],
                 flags: Gio.SubprocessFlags.STDOUT_SILENCE | Gio.SubprocessFlags.STDERR_SILENCE,
             });
             proc.init(null);
-            proc.wait_async(null, () => this._updateUI());
+            proc.wait_async(null, () => { if (this._enabled) this._updateUI(); });
         } catch (_) { this._updateUI(); }
     }
 
     _updateUI() {
+        this._icon.set_opacity(255);
         const data = readJSON(CACHE_FILE);
 
         if (!data?.api_available) {

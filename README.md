@@ -20,6 +20,7 @@ The panel shows the Claude Code icon alongside a usage label that updates every 
 | 70–90% | `81%` | Yellow `#ffd93d` |
 | ≥ 90% | `1h 23m` | Red `#ff6b6b` |
 | Offline / error | `!` | Gray |
+| Disabled (toggle off) | `—` | Gray + icon faded |
 
 When 5h usage reaches 90%, the percentage is replaced by a plain-text countdown to the next 5h reset.
 
@@ -27,7 +28,7 @@ Click the icon to expand a dropdown with:
 - 5-hour window usage + time until 5h reset
 - 7-day weekly usage + time until 7d reset
 - Last updated timestamp
-- Refresh now / Enable toggle
+- Refresh now / Enable toggle (toggling off fades the icon and shows `—`; toggling back on triggers an immediate fetch)
 
 Both reset timers are always visible, not just when above the threshold. The 7d timer shows days (e.g. `3d 5h`); the 5h timer shows hours and minutes.
 
